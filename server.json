@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.rz-apiflow-studio/domain-intel-mcp",
+  "title": "Domain, DNS, RDAP, SSL & Email-Auth Intelligence MCP",
+  "description": "Protocol-native domain intelligence MCP server inspecting DNS, IANA RDAP, IP-pinned SSL/TLS certificates, SPF/DKIM/DMARC/BIMI/MTA-STS, and ESP fingerprints.",
+  "repository": {
+    "url": "https://github.com/rz-apiflow-studio/domain-intel-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "transportType": "streamable-http",
+      "url": "https://apiflow-studio--domain-intel-mcp.apify.actor/mcp"
+    }
+  ]
+}
