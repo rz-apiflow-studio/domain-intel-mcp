@@ -128,6 +128,25 @@ async def test_dkim_no_match_returns_unknown_never_false_negative() -> None:
     assert res["emailAuth"]["dkim"]["foundSelectors"] == []
 
 
+@pytest.mark.asyncio
+async def test_dkim_revoked_empty_p_is_ignored() -> None:
+    """RFC 6376 §3.6.1: revoked DKIM records with empty `p=` must NOT count as active DKIM."""
+    records = {
+        ("example.com", "A"): [FakeRdata("93.184.216.34")],
+        ("google._domainkey.example.com", "TXT"): [FakeRdata("", strings=[b"v=DKIM1; p="])],
+        ("selector1._domainkey.example.com", "TXT"): [FakeRdata("", strings=[b"v=DKIM1; k=rsa; p=   "])],
+        ("default._domainkey.example.com", "TXT"): [FakeRdata("", strings=[b"v=DKIM1;"])],
+    }
+    res = await inspect_dns_and_email_auth(
+        "example.com",
+        include_dkim=True,
+        dkim_selectors=list(TOP_15_DKIM_SELECTORS),
+        resolver=FakeAsyncResolver(records),
+    )
+    assert res["emailAuth"]["dkim"]["dkimStatus"] == "unknown"
+    assert res["emailAuth"]["dkim"]["foundSelectors"] == []
+
+
 @pytest.mark.parametrize(
     "mx_host,spf_inc,dkim_sel,expected_primary",
     [

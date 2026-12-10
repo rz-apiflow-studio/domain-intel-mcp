@@ -244,6 +244,34 @@ def parse_mta_sts_records(txt_records: list[str]) -> dict[str, Any]:
     }
 
 
+_DKIM_B64_RE = re.compile(r"^[A-Za-z0-9+/=]+$")
+
+
+def _is_active_dkim_record(txt: str) -> bool:
+    """Return True if TXT is a valid DKIM record with a non-empty public key (RFC 6376 §3.6.1).
+
+    Revoked DKIM keys publish an empty `p=` value (e.g. `v=DKIM1; p=`) and MUST NOT be counted as active.
+    """
+    tags: dict[str, str] = {}
+    for part in txt.split(";"):
+        if "=" in part:
+            k, v = part.split("=", 1)
+            tags[k.strip().lower()] = v.strip()
+
+    if "p" not in tags:
+        return False
+
+    # Strip any internal whitespace from base64 public key
+    pub_key = "".join(tags["p"].split())
+    if not pub_key:
+        return False
+
+    if "v" in tags and tags["v"].lower() != "dkim1":
+        return False
+
+    return bool(_DKIM_B64_RE.match(pub_key))
+
+
 async def probe_dkim_selectors(
     domain: str,
     selectors: list[str],
@@ -261,8 +289,7 @@ async def probe_dkim_selectors(
             return None
         txts = _extract_txt_strings(rdatas)
         for txt in txts:
-            low = txt.lower()
-            if "v=dkim1" in low or "p=" in low:
+            if _is_active_dkim_record(txt):
                 return selector
         return None
 
