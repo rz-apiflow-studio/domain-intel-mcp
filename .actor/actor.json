@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-intel-mcp",
+  "title": "Domain, DNS, RDAP, SSL & Email-Auth Intelligence MCP",
+  "description": "Protocol-native domain intelligence for cold-email deliverability, sales enrichment, and security audits. Inspects DNS (A/AAAA/MX/TXT/NS/CAA/SOA), SPF, DMARC, BIMI, MTA-STS, Top-15 DKIM selectors, ESP fingerprinting, IP-pinned SSL/TLS certificates, and IANA RDAP with deliverability scoring (0-100) and security grades (A-F). Zero website scraping, Batch + Standby HTTP/MCP.",
+  "version": "1.0",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "usesStandbyMode": true,
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

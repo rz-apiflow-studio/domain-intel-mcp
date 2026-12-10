@@ -1,0 +1,48 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "input": { "type": "string", "description": "Original input domain string" },
+      "domain": { "type": "string", "description": "Normalized ASCII/Punycode domain name" },
+      "status": {
+        "type": "string",
+        "enum": ["ok", "error"],
+        "description": "Overall inspection outcome"
+      },
+      "emailDeliverabilityScore": { "type": "integer", "description": "Deliverability score from 0 to 100" },
+      "securityGrade": { "type": "string", "description": "Overall security grade (A-F)" },
+      "esp": { "type": "object", "description": "Detected Email Service Provider(s) and evidence" },
+      "dns": { "type": "object", "description": "A, AAAA, MX, TXT, NS, CAA, SOA records" },
+      "emailAuth": { "type": "object", "description": "SPF, DMARC, DKIM, BIMI, and MTA-STS analysis" },
+      "ssl": { "type": "object", "description": "IP-pinned TLS/SSL certificate metadata" },
+      "rdap": { "type": "object", "description": "IANA RDAP registration metadata" },
+      "issues": { "type": "array", "items": { "type": "string" } },
+      "recommendations": { "type": "array", "items": { "type": "string" } },
+      "warnings": { "type": "array", "items": { "type": "string" } },
+      "processingMs": { "type": "integer" },
+      "error": { "type": ["string", "null"] }
+    },
+    "required": ["input", "domain", "status", "emailDeliverabilityScore", "securityGrade", "issues", "recommendations", "processingMs"]
+  },
+  "views": {
+    "overview": {
+      "title": "Domain Intelligence Overview",
+      "transformation": {
+        "fields": ["domain", "status", "emailDeliverabilityScore", "securityGrade", "esp", "error"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "emailDeliverabilityScore": { "label": "Deliverability (0-100)", "format": "number" },
+          "securityGrade": { "label": "Security Grade", "format": "text" },
+          "esp": { "label": "ESP", "format": "object" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}

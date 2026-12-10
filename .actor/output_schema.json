@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Domain Intelligence Output",
+  "description": "Structured DNS, email authentication (SPF/DKIM/DMARC/BIMI/MTA-STS), ESP fingerprint, SSL/TLS certificate, IANA RDAP, and deliverability/security score report for each inspected domain.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Domain Intelligence Dataset",
+      "description": "Default dataset containing all inspected domain intelligence reports in JSON format.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

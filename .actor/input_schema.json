@@ -1,0 +1,56 @@
+{
+  "title": "Domain, DNS, RDAP, SSL & Email-Auth Intelligence Input",
+  "description": "Provide one or more public domain names to inspect DNS, SPF/DKIM/DMARC/BIMI/MTA-STS, ESP fingerprints, SSL/TLS certificates, and IANA RDAP registration data.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains to Inspect",
+      "type": "array",
+      "description": "List of public domain names (e.g., stripe.com, github.com). URLs with schemes/paths are automatically normalized to hostnames.",
+      "editor": "stringList",
+      "prefill": [
+        "example.com"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "includeRdap": {
+      "title": "Include IANA RDAP Lookup",
+      "type": "boolean",
+      "description": "Query official IANA RDAP registries for registrar, creation/expiration dates, and domain status codes (gracefully degrades for unsupported ccTLDs).",
+      "default": true
+    },
+    "includeSsl": {
+      "title": "Include SSL/TLS Certificate Inspection",
+      "type": "boolean",
+      "description": "Perform an IP-pinned TLS handshake on port 443 with SNI to inspect certificate issuer, SANs, expiry, and TLS version.",
+      "default": true
+    },
+    "includeDkim": {
+      "title": "Probe Top-15 DKIM Selectors",
+      "type": "boolean",
+      "description": "Concurrently probe 15 major DKIM selectors (google, selector1, selector2, k1, s1, s2, default, dkim, mail, smtp, mandrill, mailgun, postmark, sendgrid, amazonses).",
+      "default": true
+    },
+    "dkimSelectors": {
+      "title": "Additional Custom DKIM Selectors",
+      "type": "array",
+      "description": "Optional extra DKIM selector names to probe alongside the Top-15 defaults.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "timeoutSeconds": {
+      "title": "Per-Domain Hard Timeout (seconds)",
+      "type": "integer",
+      "description": "Maximum wall-clock time per domain inspection (hard-capped at 6 seconds for predictable latency).",
+      "default": 6,
+      "minimum": 2,
+      "maximum": 6
+    }
+  }
+}
