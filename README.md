@@ -1,5 +1,7 @@
 # Domain, DNS, RDAP, SSL & Email-Auth Intelligence MCP
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/rz-apiflow-studio/domain-intel-mcp/badge)](https://glama.ai/mcp/servers/rz-apiflow-studio/domain-intel-mcp)
+
 Protocol-native **Domain**, **DNS**, **RDAP**, **SSL/TLS**, and **Email Authentication (SPF, DKIM, DMARC, BIMI, MTA-STS)** intelligence for **Cold Email** deliverability auditing, B2B lead enrichment (**ESP** fingerprinting), and automated security compliance — available in **Batch mode** and real-time **Standby HTTP / MCP (Model Context Protocol)** mode.
 
 **Zero website scraping. Zero Port 43 WHOIS flakiness. Built-in SSRF protection & 6-second hard latency cap.**
