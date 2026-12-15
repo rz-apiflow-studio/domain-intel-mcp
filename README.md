@@ -1,6 +1,7 @@
 # Bulk DNS, DMARC, SPF, DKIM & SSL Checker (MCP)
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/rz-apiflow-studio/domain-intel-mcp/badge)](https://glama.ai/mcp/servers/rz-apiflow-studio/domain-intel-mcp)
+[![Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.rz-apiflow-studio/domain-intel-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.rz-apiflow-studio/domain-intel-mcp)
 
 Protocol-native **AI Agent Tool & MCP Server** for bulk **DNS**, **DMARC**, **SPF**, **DKIM**, **BIMI**, **MTA-STS**, **RDAP**, and **SSL/TLS** domain intelligence. Purpose-built for autonomous AI agents, LLM tool-calling pipelines, cold-email deliverability auditing, B2B lead enrichment (**ESP** fingerprinting), and automated security compliance — available in **Batch mode** and real-time **Standby HTTP / MCP (Model Context Protocol)** mode.
 
